@@ -1,0 +1,4 @@
+Stentorious\ResetSettingsPrompt\main_defaults_button.xml::StartMenu::main_defaults_button
+true
+Stentorious\ResetSettingsPrompt\main_defaults_button_clone.xml::StartMenu::NOGLOW_BRANCH
+true

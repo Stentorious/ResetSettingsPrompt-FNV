@@ -1,0 +1,44 @@
+; Reset Settings Prompt - Stentorious
+
+; Display msg box on button press
+SetOnMenuClickEventHandler (begin Function {int iMenuID, int iTileID, string_var sTileName}
+	if eval GetUIFloatAlt "StartMenu\NOGLOW_BRANCH\options_container\childcount" < 25
+		DispatchEventAlt "DefSetConfMsg"
+	else
+		ClickMenuButton "StartMenu\NOGLOW_BRANCH\main_defaults_button"
+	endif
+end) 1 "StartMenu\NOGLOW_BRANCH\main_defaults_button_clone"
+
+; Cache settings submenu name on button press
+SetOnMenuClickEventHandler ({int iMenuID, int iTileID, string_var sTileName} => Goo1.AuxVarSetStr "*ResetMsgSet" (GetUIString (GetActiveUIComponentFullName + "/string"))) 1 "StartMenu\NOGLOW_BRANCH\settings_container\lb_item_hotrect"
+
+; On controller "Y" press
+SetEventHandler "OnButtonDown:32768" (begin function {int stL1}
+	if eval (GetActiveMenuMode == 1013 && GetUIFloatAlt "StartMenu\NOGLOW_BRANCH\main_defaults_button\visible" == 1)
+		if eval (GetUIFloatAlt "StartMenu\NOGLOW_BRANCH\main_defaults_button\_target" == 0 && GetUIFloatAlt "StartMenu\NOGLOW_BRANCH\options_container\childcount" < 25)
+			DispatchEventAlt "DefSetConfMsg"
+		else
+			ClickMenuButton "StartMenu\NOGLOW_BRANCH\main_defaults_button"
+		endif
+	endif
+end)
+
+; Msg Box
+SetEventHandler "DefSetConfMsg" (begin Function {}
+	MessageBoxExAlt (begin function {int iButton}
+		if iButton == 1
+			ClickMenuButton "StartMenu\NOGLOW_BRANCH\main_defaults_button"
+		endif
+	end) "%z %q%z%q %z?|No|Yes" (GetStringSetting "sReset") (Goo1.AuxVarGetStr "*ResetMsgSet") (sv_ToLower (GetStringSetting "sSettings"))
+end)
+
+; Match MAPMO button layout
+if eval IsModLoaded "Main And Pause Menus Overhaul.esm" == 0
+	return
+endif
+SetUIFloatAlt "StartMenu\NOGLOW_BRANCH\main_defaults_button_clone\button_text\wrapwidth" 0
+SetUIFloatAlt "StartMenu\NOGLOW_BRANCH\main_defaults_button_clone\button_text\y" 11
+SetOnMenuOpenEventHandler (begin function {int iMenuID}
+	SetUIFloatAlt "StartMenu\NOGLOW_BRANCH\main_defaults_button_clone\button_text\wrapwidth" 0
+	SetUIFloatAlt "StartMenu\NOGLOW_BRANCH\main_defaults_button_clone\button_text\y" 11
+end) 1 1013

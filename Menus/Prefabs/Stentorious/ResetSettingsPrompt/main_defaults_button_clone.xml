@@ -1,0 +1,53 @@
+<hotrect name="main_defaults_button_clone">
+
+	<include src="text_box.xml" />
+
+	<locus> 1 </locus>
+	<alpha> <copy src="sibling(main_defaults_button)" trait="alpha" /> </alpha>
+	<depth> 4 </depth>
+	<height> <copy src="sibling(main_defaults_button)" trait="height" /> </height>
+	<width> <copy src="sibling(main_defaults_button)" trait="width" /> </width>
+	<red> <copy src="sibling(main_defaults_button)" trait="red" /> </red>
+	<green> <copy src="sibling(main_defaults_button)" trait="green" /> </green>
+	<blue> <copy src="sibling(main_defaults_button)" trait="blue" /> </blue>
+	<visible> <copy src="sibling(main_defaults_button)" trait="visible" /> </visible>
+	<x> <copy src="sibling(main_defaults_button)" trait="x" /> </x>
+	<y> <copy src="sibling(main_defaults_button)" trait="y" /> </y>
+	<justify> <copy src="sibling(main_defaults_button)" trait="justify" /> </justify>
+	<string> <copy src="sibling(main_defaults_button)" trait="string" /> </string>
+	<font> <copy src="sibling(main_defaults_button)" trait="font" /> </font>
+	<_y> <copy src="sibling(main_defaults_button)" trait="_y" /> </_y>
+	<_x> <copy src="sibling(main_defaults_button)" trait="_x" /> </_x>
+	<clicksound> <copy src="sibling(main_defaults_button)" trait="clicksound" /> </clicksound>
+	<_glow> <copy src="sibling(main_defaults_button)" trait="_glow" /> </_glow>
+	<_xbox_button> <copy src="sibling(main_defaults_button)" trait="_xbox_button" /> </_xbox_button>
+	<_fixedwidth> <copy src="sibling(main_defaults_button)" trait="_fixedwidth" /> </_fixedwidth>
+	<brightness> <copy src="sibling(main_defaults_button)" trait="brightness" /> </brightness>
+	<_horbuf> <copy src="sibling(main_defaults_button)" trait="_horbuf" /> </_horbuf>
+	<_verbuf> <copy src="sibling(main_defaults_button)" trait="_verbuf" /> </_verbuf>
+	<user0> <copy src="sibling(main_defaults_button)" trait="user0" /> </user0>
+
+	<target>
+		<copy src="sibling(options_container)" trait="_enabled" />
+		<or>
+			<copy src="io" trait="user5" />
+			<and src="sibling(saveload_container)" trait="_enabled" />
+			<and src="me" trait="_target" />
+		</or>
+	</target>
+	<_target> <copy src="sibling(main_defaults_button)" trait="_target" /> </_target>
+	<brightness> <copy src="me" trait="_line_alpha" /> </brightness>
+	<_line_alpha>
+		<copy src="sibling(options_container)" trait="_alpha" />
+		<max>
+			<copy src="sibling(saveload_container)" trait="_alpha" />
+			<onlyif src="io" trait="user5" />
+		</max>
+		<min>
+			<copy> 127 </copy>
+			<onlyif src="me" trait="target" />
+			<add> 128 </add>
+		</min>
+	</_line_alpha>
+
+</hotrect>
